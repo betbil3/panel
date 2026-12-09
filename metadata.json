@@ -1,0 +1,6 @@
+{
+  "name": "Dijital Ayak İzi Atölyesi",
+  "description": "5. sınıf Bilişim Teknolojileri dersi için dijital ayak izi kavramını keşfeden etkileşimli simülatör ve soru-cevap uygulaması.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
