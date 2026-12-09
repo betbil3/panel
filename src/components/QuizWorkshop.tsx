@@ -38,8 +38,16 @@ export function QuizWorkshop() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
-        const parsed = JSON.parse(raw) as SavedQuizState;
-        return parsed.answers ?? {};
+        const parsed = JSON.parse(raw) as Partial<SavedQuizState> | null;
+        if (
+          parsed &&
+          typeof parsed === 'object' &&
+          parsed.answers &&
+          typeof parsed.answers === 'object' &&
+          !Array.isArray(parsed.answers)
+        ) {
+          return parsed.answers;
+        }
       }
     } catch {
       // Ignore storage errors

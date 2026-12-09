@@ -8,7 +8,6 @@ const tempEntry = path.join(rootDir, '.vite-entry.html');
 const tempOutDir = path.join(rootDir, '.tmp-static-dist');
 
 async function generateStandaloneHtml() {
-  // Temporary HTML entry so Vite + @tailwindcss/vite compiles src/index.css cleanly
   const entryHtml = `<!doctype html>
 <html lang="tr">
   <head>
@@ -55,6 +54,7 @@ async function generateStandaloneHtml() {
       entryPoints: [path.join(rootDir, 'src/main.tsx')],
       bundle: true,
       minify: true,
+      legalComments: 'none',
       write: false,
       format: 'iife',
       platform: 'browser',
@@ -73,10 +73,11 @@ async function generateStandaloneHtml() {
       },
     });
 
-    const bundledJs = jsResult.outputFiles[0].text.replace(
-      /<\/script/gi,
-      '<\\/script',
-    );
+    const bundledJs = jsResult.outputFiles[0].text
+      .replace(/<\/script/gi, '<\\/script')
+      .replace(/<!--/g, '<\\!--');
+
+    const errorGuardScript = `(function(){window.addEventListener("error",function(ev){var r=document.getElementById("root");if(r&&r.childElementCount===0){r.innerHTML='<div style="max-width:520px;margin:48px auto;padding:20px;background:#fff;border:1px solid #fecdd3;border-radius:12px;font-family:system-ui,sans-serif;color:#0f172a"><h2 style="margin:0 0 8px;font-size:18px;color:#be123c">Sayfa yüklenemedi</h2><p style="margin:0;font-size:14px;color:#475569">'+(ev&&ev.message?ev.message:"Bilinmeyen tarayıcı hatası")+'</p></div>';}});})();`;
 
     const standaloneHtml = `<!doctype html>
 <html lang="tr">
@@ -99,6 +100,12 @@ async function generateStandaloneHtml() {
   </head>
   <body class="bg-slate-50 text-slate-900 antialiased selection:bg-sky-100 selection:text-sky-900">
     <div id="root"></div>
+    <noscript>
+      <div style="max-width:520px;margin:48px auto;padding:20px;background:#fff;border:1px solid #cbd5e1;border-radius:12px;font-family:system-ui,sans-serif;color:#0f172a">
+        Bu etkileşimli ders uygulamasını görüntülemek için tarayıcınızda JavaScript'i etkinleştirin.
+      </div>
+    </noscript>
+    <script>${errorGuardScript}</script>
     <script>${bundledJs}</script>
   </body>
 </html>
