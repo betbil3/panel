@@ -7,6 +7,7 @@ import {
   ShieldCheck,
   Radio,
 } from 'lucide-react';
+import conceptImage from '../assets/images/concept_active_passive_1796797788022.jpg';
 import {SIMULATOR_ACTIONS, SimulatorAction} from '../data/lessonData';
 
 interface FootprintSimulatorProps {
@@ -324,7 +325,7 @@ export function FootprintSimulator({onStartQuiz}: FootprintSimulatorProps) {
           <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
             <div className="aspect-[4/3] w-full overflow-hidden bg-slate-100">
               <img
-                src="/src/assets/images/concept_active_passive_1796797788022.jpg"
+                src={conceptImage}
                 alt="Aktif dijital ayak izi (kamera ve mesaj paylaşımı) ile pasif dijital ayak izi (tarayıcı ve konum takibi) karşılaştırma görseli"
                 referrerPolicy="no-referrer"
                 className="h-full w-full object-cover"

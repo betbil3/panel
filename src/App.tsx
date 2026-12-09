@@ -1,4 +1,5 @@
 import {ArrowDown, BookOpenCheck} from 'lucide-react';
+import heroImage from './assets/images/hero_digital_footprint_1796797788016.jpg';
 import {FootprintSimulator} from './components/FootprintSimulator';
 import {GoldenRulesSection} from './components/GoldenRulesSection';
 import {QuizWorkshop} from './components/QuizWorkshop';
@@ -140,7 +141,7 @@ export default function App() {
             <div className="lg:col-span-6">
               <div className="h-full overflow-hidden rounded-xl border border-slate-200 bg-white">
                 <img
-                  src="/src/assets/images/hero_digital_footprint_1796797788016.jpg"
+                  src={heroImage}
                   alt="Dijital dünyada ayak izlerinin veri ağlarına ve koruyucu güvenlik kalkanlarına dönüşümünü gösteren eğitim görseli"
                   referrerPolicy="no-referrer"
                   className="aspect-video w-full object-cover lg:h-full"
